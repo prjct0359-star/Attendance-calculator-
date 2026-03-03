@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Attendance Calculator</h2>
+
+    <input type="number" id="total" placeholder="Total Classes Conducted">
+    <input type="number" id="attended" placeholder="Classes Attended">
+    <input type="number" id="required" placeholder="Required %" value="75">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+<script>
+function calculate() {
+  let total = parseFloat(document.getElementById("total").value);
+  let attended = parseFloat(document.getElementById("attended").value);
+  let required = parseFloat(document.getElementById("required").value);
+
+  if (!total || !attended || !required) {
+    document.getElementById("result").innerHTML = "Please enter all values.";
+    return;
+  }
+
+  let currentPercent = (attended / total) * 100;
+
+  let resultText = "Current Attendance: " + currentPercent.toFixed(2) + "%<br>";
+
+  if (currentPercent >= required) {
+    let maxBunk = Math.floor((attended - (required/100)*total) / (required/100));
+    resultText += "You can bunk approximately " + maxBunk + " more classes and stay above " + required + "%.";
+  } else {
+    let needed = Math.ceil(((required/100)*total - attended) / (1 - required/100));
+    resultText += "You need to attend approximately " + needed + " more classes continuously to reach " + required + "%.";
+  }
+
+  document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+</body>
+</html>
